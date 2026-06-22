@@ -1,0 +1,28 @@
+name = "cf-free-tier-dashboard"
+main = "src/index.js"
+compatibility_date = "2024-09-25"
+compatibility_flags = ["nodejs_compat"]
+
+# 填入你的 Cloudflare Account ID (在 dash.cloudflare.com 右侧栏获取)
+[vars]
+CF_ACCOUNT_ID = "YOUR_ACCOUNT_ID"
+TELEGRAM_BOT_TOKEN = ""
+TELEGRAM_CHAT_ID = ""
+SERVERCHAN_SEND_KEY = ""
+
+# 部署前先运行:
+#   npx wrangler d1 create cf-dashboard-db
+#   npx wrangler kv namespace create SETTINGS_KV
+# 然后把返回的 ID 填入下方
+
+[[kv_namespaces]]
+binding = "SETTINGS_KV"
+id = "YOUR_KV_NAMESPACE_ID"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-dashboard-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+[triggers]
+crons = ["*/30 * * * *"]
